@@ -131,6 +131,11 @@ export type GatewayServerOptions = {
    */
   openResponsesEnabled?: boolean;
   /**
+   * If false, do not serve `POST /api/chat` (Agent API).
+   * Default: config `gateway.http.endpoints.agentApi.enabled` (or false when absent).
+   */
+  agentApiEnabled?: boolean;
+  /**
    * Override gateway auth configuration (merges with config).
    */
   auth?: import("../config/config.js").GatewayAuthConfig;
@@ -251,6 +256,7 @@ export async function startGatewayServer(
     controlUiEnabled: opts.controlUiEnabled,
     openAiChatCompletionsEnabled: opts.openAiChatCompletionsEnabled,
     openResponsesEnabled: opts.openResponsesEnabled,
+    agentApiEnabled: opts.agentApiEnabled,
     auth: opts.auth,
     tailscale: opts.tailscale,
   });
@@ -260,6 +266,7 @@ export async function startGatewayServer(
     openAiChatCompletionsEnabled,
     openResponsesEnabled,
     openResponsesConfig,
+    agentApiEnabled,
     controlUiBasePath,
     controlUiRoot: controlUiRootOverride,
     resolvedAuth,
@@ -338,6 +345,7 @@ export async function startGatewayServer(
     openAiChatCompletionsEnabled,
     openResponsesEnabled,
     openResponsesConfig,
+    agentApiEnabled,
     resolvedAuth,
     gatewayTls,
     hooksConfig: () => hooksConfig,

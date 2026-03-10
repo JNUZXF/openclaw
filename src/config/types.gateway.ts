@@ -188,9 +188,18 @@ export type GatewayHttpResponsesImagesConfig = {
   timeoutMs?: number;
 };
 
+export type GatewayHttpAgentApiConfig = {
+  /**
+   * If false, the Gateway will not serve `POST /api/chat`.
+   * Default: false when absent.
+   */
+  enabled?: boolean;
+};
+
 export type GatewayHttpEndpointsConfig = {
   chatCompletions?: GatewayHttpChatCompletionsConfig;
   responses?: GatewayHttpResponsesConfig;
+  agentApi?: GatewayHttpAgentApiConfig;
 };
 
 export type GatewayHttpConfig = {

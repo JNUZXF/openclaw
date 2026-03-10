@@ -41,6 +41,7 @@ import {
 import { sendUnauthorized } from "./http-common.js";
 import { getBearerToken, getHeader } from "./http-utils.js";
 import { resolveGatewayClientIp } from "./net.js";
+import { handleAgentApiHttpRequest } from "./agent-api-http.js";
 import { handleOpenAiHttpRequest } from "./openai-http.js";
 import { handleOpenResponsesHttpRequest } from "./openresponses-http.js";
 import { handleToolsInvokeHttpRequest } from "./tools-invoke-http.js";
@@ -282,6 +283,7 @@ export function createGatewayHttpServer(opts: {
   openAiChatCompletionsEnabled: boolean;
   openResponsesEnabled: boolean;
   openResponsesConfig?: import("../config/types.gateway.js").GatewayHttpResponsesConfig;
+  agentApiEnabled: boolean;
   handleHooksRequest: HooksRequestHandler;
   handlePluginRequest?: HooksRequestHandler;
   resolvedAuth: ResolvedGatewayAuth;
@@ -296,6 +298,7 @@ export function createGatewayHttpServer(opts: {
     openAiChatCompletionsEnabled,
     openResponsesEnabled,
     openResponsesConfig,
+    agentApiEnabled,
     handleHooksRequest,
     handlePluginRequest,
     resolvedAuth,
@@ -348,6 +351,16 @@ export function createGatewayHttpServer(opts: {
       if (openAiChatCompletionsEnabled) {
         if (
           await handleOpenAiHttpRequest(req, res, {
+            auth: resolvedAuth,
+            trustedProxies,
+          })
+        ) {
+          return;
+        }
+      }
+      if (agentApiEnabled) {
+        if (
+          await handleAgentApiHttpRequest(req, res, {
             auth: resolvedAuth,
             trustedProxies,
           })
